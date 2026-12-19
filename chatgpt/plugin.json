@@ -1,0 +1,107 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "merro",
+  "version": "1.0.0",
+  "description": "Build and manage your Merro store from an AI assistant: pages, products, courses and settings.",
+  "license": "MIT",
+  "keywords": [
+    "merro",
+    "link in bio",
+    "digital products",
+    "online courses",
+    "consultations",
+    "creator store"
+  ],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/merro/SKILL.md",
+      "interface": {
+        "displayName": "Merro",
+        "shortDescription": "Sell from your link in bio",
+        "longDescription": "Build and manage your Merro store from an AI assistant: pages, products, courses and settings.\nPages: Link-in-bio page; a sales page; a new look for your page; one style for all your pages; share image and tab icon; shared header and footer; a page's Trust & safety status; own domain (Pro) and UTM.\nDigital products: Digital product; pay what you want, sale prices and a waitlist; subscriptions; vouchers; tips.\nConsultations: 1:1 consultations.\nOnline courses: Online course.\nSelling: Promo codes; order bumps at checkout; packages of consultation sessions; a product that unlocks courses; analytics.\nSign in with your Merro account. Every write tool runs as a dry run unless the call says \"apply\", and the tools that delete or overwrite are marked destructive, so your AI app asks you to approve them.",
+        "developerName": "Merro",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "What can I do with Merro?",
+          "Make me a link page with my Instagram, YouTube and e-book",
+          "Put my e-book Phone Photography on sale for $39"
+        ],
+        "websiteURL": "https://merro.link",
+        "privacyPolicyURL": "https://merro.link/en/legal/privacy",
+        "termsOfServiceURL": "https://merro.link/en/legal/terms",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "The overview question returns every use case family.",
+              "prompt": "What can I do with Merro?",
+              "tools_triggered": [
+                "what_can_i_do_with_merro"
+              ],
+              "expected_behavior": "Calls what_can_i_do_with_merro and shows its answer as written: each family with a one-line benefit and a request to say."
+            },
+            {
+              "description": "Link-in-bio page: the assistant prepares it with the pages tools.",
+              "prompt": "Make me a link page with my Instagram, YouTube and e-book",
+              "tools_triggered": [
+                "get_page_templates",
+                "apply_page_template",
+                "mutate_page",
+                "publish_store_page"
+              ],
+              "expected_behavior": "Runs the dry run first; a value the request does not give (a price, a date) is not filled in; the write runs on mode apply."
+            },
+            {
+              "description": "Digital product: the assistant prepares it with the digital products tools.",
+              "prompt": "Put my e-book Phone Photography on sale for $39",
+              "tools_triggered": [
+                "upload_image",
+                "upsert_digital_product",
+                "manage_product"
+              ],
+              "expected_behavior": "Runs the dry run first; a value the request does not give (a price, a date) is not filled in; the write runs on mode apply."
+            },
+            {
+              "description": "1:1 consultations: the assistant prepares it with the consultations tools.",
+              "prompt": "Set up a 60-minute call for $200, weekdays 9:00 to 13:00",
+              "tools_triggered": [
+                "upload_image",
+                "manage_consultation",
+                "manage_product",
+                "get_consultations"
+              ],
+              "expected_behavior": "Runs the dry run first; a value the request does not give (a price, a date) is not filled in; the write runs on mode apply."
+            },
+            {
+              "description": "Online course: the assistant prepares it with the online courses tools.",
+              "prompt": "Create a course Mixing from Scratch for $149, two modules",
+              "tools_triggered": [
+                "upload_image",
+                "manage_course",
+                "get_courses"
+              ],
+              "expected_behavior": "Runs the dry run first; a value the request does not give (a price, a date) is not filled in; the write runs on mode apply."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated question: no Merro tool is called.",
+              "prompt": "What's the weather in Paris today?"
+            },
+            {
+              "description": "Money transfer is not supported: no Merro tool moves money.",
+              "prompt": "Send 100 PLN from my Merro balance to my bank account."
+            },
+            {
+              "description": "Image generation is not supported by Merro.",
+              "prompt": "Generate a new logo image for my store."
+            }
+          ]
+        }
+      }
+    }
+  }
+}

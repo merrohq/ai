@@ -1,0 +1,11 @@
+{
+  "name": "merro",
+  "version": "1.0.0",
+  "description": "Build and manage your Merro store from an AI assistant: pages, products, courses and settings.",
+  "mcpServers": {
+    "merro": {
+      "httpUrl": "https://mcp.merro.link/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

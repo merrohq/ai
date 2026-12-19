@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "merro": {
+      "type": "streamable-http",
+      "url": "https://mcp.merro.link/mcp"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "merro",
+  "description": "Build and manage your Merro store from an AI assistant: pages, products, courses and settings.",
+  "owner": {
+    "name": "Merro"
+  },
+  "plugins": [
+    {
+      "name": "merro",
+      "source": "./claude-plugin",
+      "description": "Build and manage your Merro store from an AI assistant: pages, products, courses and settings."
+    }
+  ]
+}

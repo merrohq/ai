@@ -1,0 +1,85 @@
+{
+  "schema": "merro-install-links/1",
+  "generatedBy": "node scripts/mcp-install-artifacts.mjs",
+  "connectorUrl": "https://mcp.merro.link/mcp",
+  "pluginRepo": "merrohq/ai",
+  "question": {
+    "pl": "Co mogę zrobić z Merro?",
+    "en": "What can I do with Merro?"
+  },
+  "actions": [
+    {
+      "id": "claude-connector-link",
+      "host": "claude",
+      "kind": "link",
+      "value": "https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Merro&connectorUrl=https%3A%2F%2Fmcp.merro.link%2Fmcp",
+      "label": {
+        "pl": "Claude (przeglądarka i aplikacja): otwórz link; Claude pokaże okno Add custom connector (Step 1 of 2) z wpisanym adresem. Kliknij Continue, jeśli Claude poprosi o nazwę, wpisz Merro, kliknij Add, potem Connect i zaloguj się do Merro.",
+        "en": "Claude (web and desktop): open the link; Claude shows Add custom connector (Step 1 of 2) with the address filled in. Click Continue, type Merro if Claude asks for a name, click Add, then Connect and sign in to Merro."
+      }
+    },
+    {
+      "id": "claude-plugin-marketplace",
+      "host": "claude",
+      "kind": "link",
+      "requires": "public-plugin-repo",
+      "value": "https://github.com/merrohq/ai",
+      "label": {
+        "pl": "Claude, konektor i umiejętność razem: Dostosuj > Wtyczki > Dodaj marketplace, wklej ten adres, zainstaluj wtyczkę merro i kliknij Połącz.",
+        "en": "Claude, connector and skill together: Customize > Plugins > Add marketplace, paste this address, install the merro plugin and click Connect."
+      }
+    },
+    {
+      "id": "claude-code-connector",
+      "host": "claude-code",
+      "kind": "command",
+      "value": "claude mcp add --transport http --scope user merro https://mcp.merro.link/mcp",
+      "label": {
+        "pl": "Claude Code: uruchom w terminalu, potem w sesji /mcp > merro > Authenticate i zaloguj się do Merro.",
+        "en": "Claude Code: run it in a terminal, then in a session /mcp > merro > Authenticate and sign in to Merro."
+      }
+    },
+    {
+      "id": "claude-code-plugin",
+      "host": "claude-code",
+      "kind": "command",
+      "requires": "public-plugin-repo",
+      "value": "claude plugin install merro --marketplace merrohq/ai",
+      "label": {
+        "pl": "Claude Code (wersja 2.1.292 lub nowsza), konektor i umiejętność jednym poleceniem; potem /mcp > merro > Authenticate.",
+        "en": "Claude Code (v2.1.292 or later), connector and skill in one command; then /mcp > merro > Authenticate."
+      }
+    },
+    {
+      "id": "chatgpt-connector",
+      "host": "chatgpt",
+      "kind": "link",
+      "value": "https://mcp.merro.link/mcp",
+      "label": {
+        "pl": "ChatGPT: Plugins > Add custom MCP server, wklej ten adres jako Server URL, wybierz OAuth i zaloguj się do Merro; w rozmowie wybierz Merro przez @.",
+        "en": "ChatGPT: Plugins > Add custom MCP server, paste this address as the Server URL, choose OAuth and sign in to Merro; pick Merro with @ in the chat."
+      }
+    },
+    {
+      "id": "gemini-cli-extension",
+      "host": "gemini-cli",
+      "kind": "command",
+      "requires": "public-plugin-repo",
+      "value": "gemini extensions install https://github.com/merrohq/ai",
+      "label": {
+        "pl": "Gemini CLI (z płatnym kluczem Gemini API albo licencją Gemini Code Assist Standard lub Enterprise): uruchom w terminalu; przy pierwszym użyciu narzędzia Merro przeglądarka otworzy logowanie.",
+        "en": "Gemini CLI (with a paid Gemini API key or a Gemini Code Assist Standard or Enterprise licence): run it in a terminal; the first Merro tool call opens the sign-in in your browser."
+      }
+    },
+    {
+      "id": "mcp-client-connector",
+      "host": "mcp-client",
+      "kind": "link",
+      "value": "https://mcp.merro.link/mcp",
+      "label": {
+        "pl": "Inna aplikacja z MCP: dodaj serwer MCP (Streamable HTTP) pod tym adresem i zaloguj się do Merro, gdy aplikacja o to poprosi.",
+        "en": "Another app with MCP: add an MCP server (Streamable HTTP) at this address and sign in to Merro when the app asks."
+      }
+    }
+  ]
+}

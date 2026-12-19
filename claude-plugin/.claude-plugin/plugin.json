@@ -1,0 +1,25 @@
+{
+  "name": "merro",
+  "displayName": "Merro",
+  "version": "1.0.0",
+  "description": "Build and manage your Merro store from an AI assistant: pages, products, courses and settings.",
+  "author": {
+    "name": "Merro",
+    "url": "https://merro.link"
+  },
+  "homepage": "https://merro.link/en/help/connect-an-ai-assistant",
+  "repository": "https://github.com/merrohq/ai",
+  "license": "MIT",
+  "keywords": [
+    "merro",
+    "link in bio",
+    "digital products",
+    "online courses",
+    "consultations",
+    "creator store"
+  ],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://merro.link/en/help/connect-an-ai-assistant",
+  "privacyPolicyUrl": "https://merro.link/en/legal/privacy",
+  "termsOfServiceUrl": "https://merro.link/en/legal/terms"
+}
